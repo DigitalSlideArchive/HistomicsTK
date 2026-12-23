@@ -109,7 +109,8 @@ def sample_pixels(slide_path, sample_fraction=None, magnification=None,
     sample_pixels = []
 
     iter_args = dict(scale=dict(magnification=magnification),
-                     format=large_image.tilesource.TILE_FORMAT_NUMPY)
+                     format=large_image.tilesource.TILE_FORMAT_NUMPY,
+                     frame=frame)
 
     total_tiles = ts.getSingleTile(**iter_args)['iterator_range']['position']
 
