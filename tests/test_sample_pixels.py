@@ -26,3 +26,14 @@ def test_sample_pixels_frame(tmp_path):
                             tissue_seg_mag=20, frame=1)
 
     np.testing.assert_array_equal(np.median(samples, axis=0), colors[1])
+
+
+def test_sample_pixels_wide_tile(tmp_path):
+    color = (180, 80, 140)
+    path = tmp_path / 'wide.tif'
+    write_half_tissue_tiff(path, (100, 256), color)
+
+    samples = sample_pixels(str(path), sample_fraction=1.0, magnification=20,
+                            tissue_seg_mag=20)
+
+    np.testing.assert_array_equal(np.unique(samples, axis=0), [color])
