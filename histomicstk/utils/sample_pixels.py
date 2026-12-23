@@ -109,7 +109,8 @@ def sample_pixels(slide_path, sample_fraction=None, magnification=None,
     sample_pixels = []
 
     iter_args = dict(scale=dict(magnification=magnification),
-                     format=large_image.tilesource.TILE_FORMAT_NUMPY)
+                     format=large_image.tilesource.TILE_FORMAT_NUMPY,
+                     frame=frame)
 
     total_tiles = ts.getSingleTile(**iter_args)['iterator_range']['position']
 
@@ -181,7 +182,7 @@ def _sample_pixels_tile(slide_path, iter_args, positions, sample_fraction,
                        else np.max(im_tile)) - im_tile
         # get tile foreground mask at resolution of current tile
         tile_fgnd_mask = np.array(PIL.Image.fromarray(tile_fgnd_mask_lres).resize(
-            im_tile.shape[:2],
+            im_tile.shape[1::-1],
             resample=PIL.Image.NEAREST,
         ))
 
