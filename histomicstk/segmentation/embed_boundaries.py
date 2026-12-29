@@ -43,11 +43,10 @@ def embed_boundaries(im_input, im_perim, color=None):
         raise ValueError(msg)
 
     # determine image type
-    if np.issubclass_(im_input.dtype.type, np.float_):
-        if im_input.max() < 1.0:
-            im_input *= 255
-            im_input = im_input.astype(np.uint8)
-    elif np.issubclass_(im_input.dtype.type, np.bool_):
+    if np.issubdtype(im_input.dtype, np.floating):
+        if im_input.max() <= 1.0:
+            im_input = (im_input * 255).astype(np.uint8)
+    elif np.issubdtype(im_input.dtype, np.bool_):
         im_input = im_input.astype(np.uint8)
         im_input *= 255
 
